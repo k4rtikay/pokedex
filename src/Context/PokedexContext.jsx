@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext } from "react";
 import { PokemonProvider, usePokemonContext } from "./PokemonContext";
 import { ThemeProvider, useThemeContext } from "./ThemeContext";
 import { UIProvider, useUIContext } from "./UIContext";

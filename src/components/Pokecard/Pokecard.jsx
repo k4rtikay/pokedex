@@ -5,19 +5,14 @@ import "./paletteButton.css";
 import { Modal } from "../Modal/Modal";
 import { ViewPalette } from "../palette/ViewPalette.jsx";
 import { usePokedex } from "../../Context/PokedexContext.jsx";
-import { usePokemonMove } from "../../hooks/usePokemonMove.js";
+
 import SavedPaletteWindow from "../palette/SavedPaletteWindow.jsx";
 import Export from "./Export.jsx";
 
-export function Pokecard({ selectedPokemon, setIsModalOpen, isModalOpen }) {
-  const { skill, loading: moveLoading, fetchMove } = usePokemonMove();
-
+export function Pokecard() {
   const {
     data,
-    description,
-    loading,
-    isPaletteModalOpen,
-    setIsPaletteModalOpen,
+
     setSelectedPokemon,
     isGenerating,
     setIsGenerating,
@@ -32,7 +27,7 @@ export function Pokecard({ selectedPokemon, setIsModalOpen, isModalOpen }) {
 
   const { name } = data || {};
 
-  const colorArray = palette?.map((obj, objIndex) => {
+  const colorArray = palette?.map((obj) => {
     return obj.color;
   });
 

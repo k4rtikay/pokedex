@@ -12,7 +12,7 @@ export default function PokecardDesktop() {
   const { name } = data || {};
   const [showExportModal, setShowExportModal] = useState(false);
 
-  const colorArray = palette?.map((obj, objIndex) => {
+  const colorArray = palette?.map((obj) => {
     return obj.color;
   });
 

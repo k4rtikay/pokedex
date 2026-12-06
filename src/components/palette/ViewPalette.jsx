@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import ColorThief from "colorthief";
 import "./ViewPalette.scss";
-import { colorForIntensity, randomPokemonNumber } from "../../utils";
+import { randomPokemonNumber } from "../../utils";
 import { ColorTooltip } from "./Toast";
 import { usePokedex } from "../../Context/PokedexContext";
 import { useAuth } from "../../Context/AuthContext";
@@ -15,18 +15,15 @@ export function ViewPalette({ isSaveModalOpen, setIsSaveModalOpen }) {
   const {
     selectedPokemon,
     setSelectedPokemon,
-    data,
     palette,
     setPalette,
     setThemeColor,
     isGenerating,
     setIsGenerating,
     isShiny,
-    setIsShiny,
     isDesktop,
-    isDarkMode,
   } = usePokedex();
-  const { savePalette, setSavePalette, addPalette } = useDatabase();
+  const { setSavePalette, addPalette } = useDatabase();
   const { globalUser } = useAuth();
   const [spriteToShow, setSpriteToShow] = useState(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -36,11 +33,7 @@ export function ViewPalette({ isSaveModalOpen, setIsSaveModalOpen }) {
   const [paletteName, setPaletteName] = useState("");
   const [isImgLoading, setIsImgLoading] = useState(false);
   const [colorFormat, setColorFormat] = useState("rgb");
-  let { name: pokemonName } = data || {};
-
-  // console.log(pokemonName)
-
-  const handleImageLoad = (e) => {
+  const handleImageLoad = useCallback((e) => {
     const img = e.target;
 
     if (!img || img.naturalWidth === 0) return;
@@ -56,36 +49,34 @@ export function ViewPalette({ isSaveModalOpen, setIsSaveModalOpen }) {
       setThemeColor(`rgb(${colorThief.getColor(img, 1).join(", ")})`);
 
       //updating the palette on display, and setting the initial palette if none
-      if (!palette) {
-        const initialPalette = newColors.map((colorVal) => ({
-          id: Math.random().toString(36).slice(2, 9),
-          color: colorVal,
-          isLocked: false,
-          sourceSprite: frontSprite,
-        }));
-        setPalette(initialPalette);
-        return;
-      }
-
-      const updatedPalette = palette.map((oldColorObject, index) => {
-        if (oldColorObject.isLocked) {
-          return oldColorObject;
+      setPalette((currentPalette) => {
+        if (!currentPalette) {
+          return newColors.map((colorVal) => ({
+            id: Math.random().toString(36).slice(2, 9),
+            color: colorVal,
+            isLocked: false,
+            sourceSprite: frontSprite,
+          }));
         }
 
-        return {
-          ...oldColorObject,
-          color: newColors[index],
-          sourceSprite: frontSprite,
-        };
-      });
+        return currentPalette.map((oldColorObject, index) => {
+          if (oldColorObject.isLocked) {
+            return oldColorObject;
+          }
 
-      setPalette(updatedPalette);
+          return {
+            ...oldColorObject,
+            color: newColors[index],
+            sourceSprite: frontSprite,
+          };
+        });
+      });
       setIsGenerating(false);
     } catch (err) {
       console.error(err);
       setIsGenerating(false);
     }
-  };
+  }, [isShiny, selectedPokemon, setIsGenerating, setPalette, setThemeColor]);
 
   const handleColorLocking = (idToLock) => {
     const newPalette = palette.map((colorObj) => {
@@ -152,10 +143,6 @@ export function ViewPalette({ isSaveModalOpen, setIsSaveModalOpen }) {
     else setColorFormat("rgb");
   };
 
-  const variants = {
-    entry: {},
-    exit: {},
-  };
 
   const spriteVariants = {
     initial: { opacity: 0, scale: 1 },
@@ -185,7 +172,7 @@ export function ViewPalette({ isSaveModalOpen, setIsSaveModalOpen }) {
     return () => {
       window.removeEventListener("keydown", handleSpacebar);
     };
-  }, [setSelectedPokemon, isSaveModalOpen, isGenerating]);
+  }, [setSelectedPokemon, setIsGenerating, isSaveModalOpen, isGenerating]);
 
   useEffect(() => {
     if (isSaveModalOpen && !globalUser) {
@@ -207,7 +194,7 @@ export function ViewPalette({ isSaveModalOpen, setIsSaveModalOpen }) {
       setSpriteToShow(spriteUrl);
       setIsImgLoading(false);
     };
-  }, [selectedPokemon, isShiny]);
+  }, [selectedPokemon, isShiny, handleImageLoad]);
 
   return (
     <div className={`viewPalette ${isGenerating && "is-loading"}`}>

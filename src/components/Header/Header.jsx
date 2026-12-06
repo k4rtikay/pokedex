@@ -1,14 +1,12 @@
 import "./Header.scss";
-import { useAuth } from "../../Context/AuthContext";
-import { useNavigate } from "react-router-dom";
+
 import { useState } from "react";
 import PopupMenu from "../PopupMenu/PopupMenu";
 import { usePokedex } from "../../Context/PokedexContext";
 import { Sidenav } from "../Sidenav/Sidenav";
 
 export function Header() {
-  const { globalUser, logout } = useAuth();
-  const { selectedPokemon, setSelectedPokemon } = usePokedex();
+  const { setSelectedPokemon } = usePokedex();
   const [isMenuActive, setIsMenuActive] = useState(false);
   const [isSearchActive, setIsSearchActive] = useState(false);
 

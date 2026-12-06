@@ -32,7 +32,7 @@ export default function SearchList() {
     }
   };
 
-  const handleButtonKeyDown = (e, index) => {
+  const handleButtonKeyDown = (e) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       const nextSibling = e.currentTarget.nextElementSibling;
@@ -100,7 +100,7 @@ export default function SearchList() {
               ref={selectedPokemon === index ? activeItemRef : null}
               className={`sn-button ${selectedPokemon === index ? "sn-button--selected" : ""}`}
               onClick={() => handlePokemonSelect(index)}
-              onKeyDown={(e) => handleButtonKeyDown(e, index)}
+              onKeyDown={handleButtonKeyDown}
             >
               <p>{getFullPokedexNumber(index)}</p>
               <p>{name}</p>

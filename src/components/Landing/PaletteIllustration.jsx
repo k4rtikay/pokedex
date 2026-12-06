@@ -110,7 +110,7 @@ export function PaletteIllustration() {
             ref={ref}
             className="palette-illustration-container"
         >
-            {visiblePalettes.map((palette, index) => (
+            {visiblePalettes.map((palette) => (
                 <motion.button
                     onClick={() => { setActive(palette) }}
                     key={palette.name}

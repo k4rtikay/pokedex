@@ -7,7 +7,7 @@ import { useRef, useEffect, useState, useMemo } from "react";
 import { usePokedex } from "../../Context/PokedexContext";
 
 export default function SavedPaletteWindow() {
-  const { savePalette, loading } = useDatabase();
+  const { savePalette } = useDatabase();
   const { globalUser } = useAuth();
   const savedPalettesRef = useRef();
   const { isDesktop, isLibraryOpen, setIsLibraryOpen } = usePokedex();

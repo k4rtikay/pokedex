@@ -1,7 +1,7 @@
 import {
   collection,
   deleteDoc,
-  getDocs,
+
   query,
   where,
   doc,

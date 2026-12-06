@@ -90,7 +90,7 @@ export default function PopupMenu({
   console.log(isMenuActive);
 
   useEffect(() => {
-    if ((isMenuActive, triggerRef?.current)) {
+    if (isMenuActive && triggerRef?.current) {
       const rect = triggerRef.current.getBoundingClientRect();
       const iconSize = rect.width;
 
@@ -114,7 +114,7 @@ export default function PopupMenu({
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [isMenuActive]);
+  }, [isMenuActive, setIsMenuActive]);
 
   useEffect(() => {
     if (isMenuActive) {

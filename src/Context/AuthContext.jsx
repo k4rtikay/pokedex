@@ -29,20 +29,16 @@ export function AuthProvider({ children }) {
   }, []);
 
   async function signup(auth, email, password, username) {
-    try {
-      const userCrendential = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-      const user = userCrendential.user;
-      await updateProfile(user, {
-        displayName: username,
-      });
-      return user;
-    } catch (err) {
-      throw err;
-    }
+    const userCrendential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+    const user = userCrendential.user;
+    await updateProfile(user, {
+      displayName: username,
+    });
+    return user;
   }
 
   function login(auth, email, password) {

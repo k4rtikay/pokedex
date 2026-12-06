@@ -30,11 +30,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-let analytics; 
-
-if (!import.meta.env.DEV) {
-  analytics = getAnalytics(app);
-}
+if (!import.meta.env.DEV) getAnalytics(app);
 
 export const auth = getAuth(app)
 

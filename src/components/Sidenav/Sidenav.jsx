@@ -1,5 +1,4 @@
-import { first151Pokemon, getFullPokedexNumber } from "../../utils";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import "./Sidenav.scss";
 import { usePokedex } from "../../Context/PokedexContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -39,7 +38,7 @@ export function Sidenav({ setIsSearchActive, isSearchActive }) {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [sidenavref]);
+  }, [setIsSearchActive]);
 
   return (
     <AnimatePresence>

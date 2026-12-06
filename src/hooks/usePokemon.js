@@ -1,15 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { formatPokemonName, getPokedexNumber } from "../utils";
 
 const CACHE_LIMIT = 100;
 
 function useCache(cacheKey) {
-  const getCache = () => {
+  const getCache = useCallback(() => {
     const dataFromStorage = localStorage.getItem(cacheKey);
 
     return JSON.parse(dataFromStorage || "{}");
-  };
-  const setCache = (key, value) => {
+  }, [cacheKey]);
+  const setCache = useCallback((key, value) => {
     const currentCache = getCache();
 
     currentCache[key] = value;
@@ -23,7 +23,7 @@ function useCache(cacheKey) {
     }
 
     localStorage.setItem(cacheKey, JSON.stringify(currentCache));
-  };
+  }, [cacheKey, getCache]);
 
   return { getCache, setCache };
 }
@@ -31,7 +31,7 @@ function useCache(cacheKey) {
 export function usePokemon(pokemon) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [description, setDescription] = useState("");
+
   const [pokemonList, setPokemonList] = useState([]);
   const { getCache: getPokedexCache, setCache: setPokedexCache } =
     useCache("pokedex");
@@ -63,7 +63,7 @@ export function usePokemon(pokemon) {
     }
 
     fetchPokemon();
-  }, [pokemon]);
+  }, [pokemon, getPokedexCache, setPokedexCache]);
 
   //  useEffect(() => {
   //     const speciesUrl = data?.species?.url;
